@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --color-bg: #fdf6f8;
+    --color-text: #1c1c1c;
+    --color-text-secondary: #555555;
+    --color-accent: #c1baff;
+    --color-border: #e8e8e8;
+  }
+
+  .dark {
+    --color-bg: #1c1c1c;
+    --color-text: #fdf6f8;
+    --color-text-secondary: #999999;
+    --color-border: #333333;
+  }
+
+  .oled {
+    --color-bg: #000000;
+    --color-text: #fdf6f8;
+    --color-text-secondary: #888888;
+    --color-border: #222222;
+  }
+
+  * {
+    @apply border-border transition-colors duration-200;
+  }
+
+  body {
+    @apply bg-cream text-dark font-sans antialiased;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .dark body,
+  .oled body {
+    @apply bg-dark text-cream-50;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+}
+
+@layer components {
+  .masonry-grid {
+    @apply columns-2 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6;
+    column-gap: 1rem;
+  }
+
+  .masonry-item {
+    @apply break-inside-avoid mb-4;
+  }
+
+  .btn-primary {
+    @apply bg-lavender text-dark px-6 py-3 rounded font-medium tracking-wide
+           hover:bg-lavender-500 active:scale-[0.98] transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-lavender focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border border-lavender text-lavender px-6 py-3 rounded
+           font-medium tracking-wide hover:bg-lavender hover:text-dark
+           active:scale-[0.98] transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-lavender focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-[var(--color-text)] px-4 py-2 rounded
+           hover:bg-[var(--color-border)] transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-lavender;
+  }
+
+  .card {
+    @apply bg-[var(--color-bg)] rounded-lg shadow-card overflow-hidden
+           border border-[var(--color-border)];
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-card-hover hover:scale-[1.02]
+           cursor-pointer;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded border border-[var(--color-border)]
+           bg-[var(--color-bg)] text-[var(--color-text)] placeholder:text-[var(--color-text-secondary)]
+           focus:outline-none focus:border-lavender focus:ring-1 focus:ring-lavender
+           transition-colors duration-200;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50
+           animate-fade-in;
+  }
+
+  .modal-content {
+    @apply fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50
+           w-full max-w-5xl max-h-[90vh] overflow-auto
+           bg-[var(--color-bg)] rounded-lg shadow-lift
+           animate-scale-in;
+  }
+
+  .tooltip {
+    @apply absolute z-50 px-3 py-2 text-sm rounded-md
+           bg-dark text-cream-50 shadow-soft
+           opacity-0 invisible transition-all duration-200
+           pointer-events-none;
+  }
+
+  .tooltip-trigger:hover .tooltip {
+    @apply opacity-100 visible;
+  }
+}
+
+@layer utilities {
+  .animate-stagger > * {
+    animation: fadeSlideIn 0.4s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .animate-stagger > *:nth-child(2) { animation-delay: 50ms; }
+  .animate-stagger > *:nth-child(3) { animation-delay: 100ms; }
+  .animate-stagger > *:nth-child(4) { animation-delay: 150ms; }
+  .animate-stagger > *:nth-child(5) { animation-delay: 200ms; }
+  .animate-stagger > *:nth-child(6) { animation-delay: 250ms; }
+  .animate-stagger > *:nth-child(7) { animation-delay: 300ms; }
+  .animate-stagger > *:nth-child(8) { animation-delay: 350ms; }
+
+  @keyframes fadeSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

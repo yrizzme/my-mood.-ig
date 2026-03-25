@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#fdf6f8"/>
+  <text x="10" y="23" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" fill="#1c1c1c">m</text>
+  <circle cx="24" cy="9" r="4" fill="#c1baff"/>
+</svg>
